@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chikkaballapur Flowers Market</title>
+<meta name="description" content="Daily flower rates for the Chikkaballapur flowers market: today's price per kg, a 7-day price chart and market movers.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<style id="pagestyle">
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&display=swap");
+/* Layout: one calm column. Header, rate board (2-up on phone, 3-up on desktop), movers, 7-day chart, weekly table, editor-only entry form. */
+:root{
+  --bg:#F1F5EE; --surface:#FFFFFF; --surface2:#E7EEE3; --ink:#14301F; --ink2:#4B6455; --line:#D2DDCD;
+  --accent:#C96A00; --accent-ink:#FFFFFF; --accent-soft:#FCE9D2;
+  --up:#0F6B3B; --up-bg:#DDF3E4; --down:#A31D12; --down-bg:#FBE0DD; --flat:#4B6455; --flat-bg:#E7EEE3;
+  --c-marigold:#C77F00; --c-jasmine:#1F8A7D; --c-crossandra:#D9461F; --c-chrysanthemum:#7C4DC4; --c-rose:#C8245F; --c-tuberose:#2E6FD0;
+  --font-display:'Bricolage Grotesque','Inter','Noto Sans Kannada',system-ui,sans-serif;
+  --font-body:'Inter','Noto Sans Kannada',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A13; --surface:#162419; --surface2:#1F3024; --ink:#E6F0E4; --ink2:#9DB5A3; --line:#2B4032;
+    --accent:#F5A524; --accent-ink:#1A1100; --accent-soft:#3A2A0E;
+    --up:#6EE7A0; --up-bg:#163D27; --down:#FCA5A5; --down-bg:#4A1D1D; --flat:#9DB5A3; --flat-bg:#1F3024;
+    --c-marigold:#F5B83D; --c-jasmine:#4FC3B3; --c-crossandra:#FF7A57; --c-chrysanthemum:#B794F4; --c-rose:#F472A6; --c-tuberose:#6BA3FF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A13; --surface:#162419; --surface2:#1F3024; --ink:#E6F0E4; --ink2:#9DB5A3; --line:#2B4032;
+  --accent:#F5A524; --accent-ink:#1A1100; --accent-soft:#3A2A0E;
+  --up:#6EE7A0; --up-bg:#163D27; --down:#FCA5A5; --down-bg:#4A1D1D; --flat:#9DB5A3; --flat-bg:#1F3024;
+  --c-marigold:#F5B83D; --c-jasmine:#4FC3B3; --c-crossandra:#FF7A57; --c-chrysanthemum:#B794F4; --c-rose:#F472A6; --c-tuberose:#6BA3FF;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.08;font-weight:800}
+h2{font-size:20px;font-weight:700}
+.kn{font-family:'Noto Sans Kannada','Inter',sans-serif}
+.muted{color:var(--ink2)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.brand{min-width:0}
+.brand .kn{font-size:14px;color:var(--ink2);font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.motif{display:inline-flex;gap:4px}
+.motif i{width:9px;height:9px;border-radius:50%;display:block}
+.asof{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:500}
+.asof .live{width:8px;height:8px;border-radius:50%;background:var(--up)}
+.asof.stale .live{background:var(--accent)}
+
+.banner{padding:12px 14px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:14px;border:1px solid var(--line)}
+.banner b{font-weight:600}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.note .tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding-top:2px;white-space:nowrap}
+
+/* sections */
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;justify-content:space-between}
+.sec-h .sub{font-size:13px;color:var(--ink2)}
+
+/* rate board */
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:700px){.board{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.off{background:transparent;border-style:dashed}
+.c-head{display:flex;gap:9px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.nm{font-weight:600;font-size:15px;line-height:1.2}
+.c-head .kn{font-size:12px;color:var(--ink2)}
+.price{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,7vw,36px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.price .cur{font-size:.6em;font-weight:700;margin-right:1px;color:var(--ink2)}
+.price .unit{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--ink2);margin-left:3px;letter-spacing:0}
+.rng{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--surface2);position:relative}
+.bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.wk{font-size:11.5px;color:var(--ink2);font-variant-numeric:tabular-nums;margin-top:-4px}
+.pill{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill.up{color:var(--up);background:var(--up-bg)}
+.pill.down{color:var(--down);background:var(--down-bg)}
+.pill.flat{color:var(--flat);background:var(--flat-bg)}
+.spark{display:block;width:120px;height:28px;max-width:100%}
+.na{font-size:13px;color:var(--ink2)}
+
+/* movers */
+.pulse{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.tile{padding:12px 14px;border-radius:10px;background:var(--surface2);display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile .lbl{font-size:12px;color:var(--ink2);font-weight:500}
+.tile .val{font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tile .val span.d{font-variant-numeric:tabular-nums;font-size:13px}
+.tile .val .up{color:var(--up)} .tile .val .down{color:var(--down)}
+
+/* chart */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px var(--font-body);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;display:block}
+.chip[aria-pressed="true"]{background:var(--surface2);border-color:var(--ink2);font-weight:600}
+.chip[aria-pressed="true"] i{border:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink2);font:500 13px var(--font-body);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#chart{position:relative;min-width:0}
+#chart svg{display:block;touch-action:pan-y;overflow:visible}
+.gl{stroke:var(--line);stroke-width:1}
+.gl.zero{stroke:var(--ink2);stroke-dasharray:3 3}
+.ax{fill:var(--ink2);font:11px var(--font-body);font-variant-numeric:tabular-nums}
+.ax.now{fill:var(--ink);font-weight:600}
+.tip{position:absolute;top:6px;z-index:2;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:12px;min-width:150px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tip b{display:block;margin-bottom:4px;font-weight:600}
+.tip div{display:flex;align-items:center;gap:6px;justify-content:space-between;font-variant-numeric:tabular-nums}
+.tip div span:first-child{display:flex;align-items:center;gap:6px}
+.tip i{width:8px;height:8px;border-radius:50%;display:block}
+.empty{margin:0;padding:28px 8px;text-align:center;color:var(--ink2);font-size:14px}
+.cap{margin:0;font-size:12px;color:var(--ink2)}
+
+/* table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface2)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+th:first-child{background:var(--surface2)}
+td.now,th.now{font-weight:700;color:var(--ink)}
+td .fd{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+td.up{color:var(--up)} td.down{color:var(--down)}
+
+/* footer + actions */
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px var(--font-body);padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--down)}
+.btn[disabled]{opacity:.55;cursor:default}
+.foot{font-size:12.5px;color:var(--ink2);display:flex;flex-direction:column;gap:6px}
+#copybox{width:100%;min-height:110px;font:13px var(--font-body);padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+
+/* editor form */
+.admin{border:1px dashed var(--ink2);border-radius:14px;padding:16px;background:var(--surface);gap:14px}
+.admin h2{font-size:18px}
+.form-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center}
+.form-grid .hd{font-size:12px;font-weight:600;color:var(--ink2)}
+.form-grid label.fn{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+input[type=number],input[type=date],input[type=text]{width:100%;font:15px var(--font-body);padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.row .f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.row .f.grow{flex:1 1 220px}
+.row label{font-size:12px;font-weight:600;color:var(--ink2)}
+.status{font-size:13.5px;min-height:20px}
+.status.err{color:var(--down)} .status.ok{color:var(--up)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to see the flower rates.</noscript>
+<div id="app"></div>
+<script id="state" type="application/json">{"sample": true, "days": [{"date": "2026-12-15", "rates": {"marigold": [47, 55], "jasmine": [776, 866], "crossandra": [996, 1106], "chrysanthemum": [82, 94], "rose": [114, 128], "tuberose": [224, 254]}}, {"date": "2026-12-16", "rates": {"marigold": [45, 53], "jasmine": [807, 897], "crossandra": [954, 1064], "chrysanthemum": [87, 99], "rose": [120, 134], "tuberose": [214, 244]}}, {"date": "2026-12-17", "rates": {"marigold": [39, 47], "crossandra": [975, 1085], "chrysanthemum": [92, 104], "rose": [124, 138], "tuberose": [223, 253]}}, {"date": "2026-12-18", "rates": {"marigold": [44, 52], "jasmine": [884, 974], "crossandra": [1014, 1124], "chrysanthemum": [85, 97], "rose": [132, 146], "tuberose": [241, 271]}}, {"date": "2026-12-19", "rates": {"marigold": [52, 60], "jasmine": [836, 926], "crossandra": [1053, 1163], "chrysanthemum": [80, 92], "rose": [126, 142], "tuberose": [251, 281]}}, {"date": "2026-12-20", "rates": {"marigold": [52, 60], "jasmine": [815, 905], "crossandra": [1023, 1133], "chrysanthemum": [75, 87], "rose": [132, 148], "tuberose": [233, 263]}}, {"date": "2026-12-21", "rates": {"marigold": [55, 63], "jasmine": [871, 961], "crossandra": [1004, 1114], "chrysanthemum": [75, 87], "rose": [128, 142], "tuberose": [246, 276]}, "note": "Sample note: heavy marigold arrivals, rates soft."}]}</script>
+<script id="code">
+(function(){
+'use strict';
+// ---------------------------------------------------------------
+// STEP 3 of the setup: paste your published Google Sheet CSV link
+// between the quotes on the next line, then save (commit) this file.
+const SHEET_CSV_URL='';
+// ---------------------------------------------------------------
+const FLOWERS=[
+  {id:'marigold',en:'Marigold',kn:'ಚೆಂಡು ಹೂ'},
+  {id:'jasmine',en:'Jasmine',kn:'ಮಲ್ಲಿಗೆ'},
+  {id:'crossandra',en:'Crossandra',kn:'ಕನಕಾಂಬರ'},
+  {id:'chrysanthemum',en:'Chrysanthemum',kn:'ಸೇವಂತಿಗೆ'},
+  {id:'rose',en:'Rose',kn:'ಗುಲಾಬಿ'},
+  {id:'tuberose',en:'Tuberose',kn:'ಸುಗಂಧರಾಜ'}
+];
+const MAXDAYS=120;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'\u20B9'+Math.round(n).toLocaleString('en-IN');
+const avg=r=>(r[0]+r[1])/2;
+const fOf=id=>FLOWERS.find(f=>f.id===id);
+
+function start(raw){
+let state={sample:false,days:[]};
+try{
+  const s=raw;
+  if(s&&Array.isArray(s.days)){
+    state={sample:!!s.sample,error:!!s.error,updated:s.updated||'',days:s.days.filter(d=>d&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&d.rates).sort((a,b)=>a.date<b.date?-1:1)};
+  }
+}catch(e){}
+
+const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const dfmt=(d,o)=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',Object.assign({timeZone:'UTC'},o));
+const dayLabel=d=>dfmt(d,{weekday:'short',day:'numeric'});
+const longDate=d=>dfmt(d,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const shortDate=d=>dfmt(d,{day:'numeric',month:'short'});
+
+const days=state.days;
+const last7=days.slice(-7);
+const latest=days.length?days[days.length-1]:null;
+const hasData=id=>last7.some(d=>d.rates[id]);
+
+function prevRate(id){
+  for(let i=days.length-2;i>=0;i--){ if(days[i].rates[id]) return {r:days[i].rates[id],date:days[i].date}; }
+  return null;
+}
+function pctChange(id){
+  if(!latest||!latest.rates[id]) return null;
+  const p=prevRate(id); if(!p) return null;
+  const a=avg(latest.rates[id]), b=avg(p.r);
+  return {diff:a-b,pct:b?((a-b)/b*100):0,date:p.date};
+}
+function pillHTML(ch){
+  if(!ch) return '<span class="pill flat">First rate</span>';
+  const t='vs '+longDate(ch.date);
+  if(Math.abs(ch.diff)<0.5) return '<span class="pill flat" title="'+esc(t)+'">No change</span>';
+  const up=ch.diff>0;
+  return '<span class="pill '+(up?'up':'down')+'" title="'+esc(t)+'">'+(up?'\u25B2':'\u25BC')+' '+inr(Math.abs(ch.diff))+' \u00B7 '+Math.abs(ch.pct).toFixed(1)+'%</span>';
+}
+function sparkHTML(id){
+  const vals=last7.map(d=>d.rates[id]?avg(d.rates[id]):null);
+  const pts=vals.map((v,i)=>({v,i})).filter(p=>p.v!=null);
+  if(pts.length<2) return '';
+  const W=120,H=28,P=4;
+  const mn=Math.min(...pts.map(p=>p.v)),mx=Math.max(...pts.map(p=>p.v));
+  const n=vals.length;
+  const x=i=>P+(W-2*P)*i/(n-1);
+  const y=v=>mx===mn?H/2:P+(H-2*P)*(1-(v-mn)/(mx-mn));
+  let path='',pen=false;
+  vals.forEach((v,i)=>{ if(v==null){pen=false;return;} path+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' '; pen=true; });
+  const last=pts[pts.length-1];
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(fOf(id).en)+' last '+n+' days"><path d="'+path+'" fill="none" style="stroke:var(--c-'+id+')" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(last.i).toFixed(1)+'" cy="'+y(last.v).toFixed(1)+'" r="3" style="fill:var(--c-'+id+')"/></svg>';
+}
+function headHTML(f){
+  return '<div class="c-head"><span class="dot" style="background:var(--c-'+f.id+')"></span><div><div class="nm">'+f.en+'</div><div class="kn">'+f.kn+'</div></div></div>';
+}
+function cardHTML(f){
+  const r=latest.rates[f.id];
+  if(!r) return '<article class="card off">'+headHTML(f)+'<div class="na">No rate posted</div></article>';
+  const w=last7.map(d=>d.rates[f.id]).filter(Boolean);
+  const wlo=Math.min(...w.map(x=>x[0])),whi=Math.max(...w.map(x=>x[1]));
+  const span=whi-wlo;
+  const left=span?((r[0]-wlo)/span*100):0;
+  const width=span?Math.min(Math.max((r[1]-r[0])/span*100,4),100-left):100;
+  const a=avg(r);
+  const range=r[0]===r[1]?'':inr(r[0])+' \u2013 '+inr(r[1]);
+  return '<article class="card">'+headHTML(f)+
+    '<div class="price"><span class="cur">\u20B9</span>'+Math.round(a).toLocaleString('en-IN')+'<span class="unit">/kg</span></div>'+
+    '<div class="rng">'+(range||'Single rate')+'</div>'+
+    '<div class="bar" title="Where today sits in this week\'s range"><i style="left:'+left.toFixed(1)+'%;width:'+width.toFixed(1)+'%;background:var(--c-'+f.id+')"></i></div>'+
+    '<div class="wk">Week '+(w.length>1?inr(wlo)+' \u2013 '+inr(whi):'so far')+'</div>'+
+    pillHTML(pctChange(f.id))+sparkHTML(f.id)+'</article>';
+}
+
+/* ---------- movers ---------- */
+function pulseHTML(){
+  if(days.length<2) return '';
+  const ch=FLOWERS.map(f=>({f,c:pctChange(f.id)})).filter(x=>x.c&&Math.abs(x.c.diff)>=0.5);
+  const rise=ch.filter(x=>x.c.diff>0).sort((a,b)=>b.c.pct-a.c.pct)[0];
+  const fall=ch.filter(x=>x.c.diff<0).sort((a,b)=>a.c.pct-b.c.pct)[0];
+  const wk=FLOWERS.map(f=>{
+    const v=last7.map(d=>d.rates[f.id]?avg(d.rates[f.id]):null).filter(x=>x!=null);
+    if(v.length<3||!latest.rates[f.id]) return null;
+    const m=v.reduce((s,x)=>s+x,0)/v.length;
+    return {f,p:(avg(latest.rates[f.id])/m-1)*100};
+  }).filter(Boolean);
+  const cheap=wk.filter(x=>x.p<-0.5).sort((a,b)=>a.p-b.p)[0];
+  const dear=wk.filter(x=>x.p>0.5).sort((a,b)=>b.p-a.p)[0];
+  const tile=(lbl,x,cls,arrow,suffix)=>'<div class="tile"><div class="lbl">'+lbl+'</div>'+(x?'<div class="val"><span>'+x.f.en+'</span><span class="d '+cls+'">'+arrow+' '+Math.abs(x.c?x.c.pct:x.p).toFixed(1)+'%'+suffix+'</span></div>':'<div class="val muted">Nothing stands out</div>')+'</div>';
+  return '<section><div class="sec-h"><h2>Market movers</h2><span class="sub">Compared with the previous rate and the 7-day average</span></div><div class="pulse">'+
+    tile('Biggest rise today',rise,'up','\u25B2','')+
+    tile('Biggest drop today',fall,'down','\u25BC','')+
+    tile('Cheapest vs this week',cheap,'down','\u25BC',' below avg')+
+    tile('Priciest vs this week',dear,'up','\u25B2',' above avg')+
+    '</div></section>';
+}
+
+/* ---------- table ---------- */
+function tableHTML(){
+  const ids=FLOWERS.filter(f=>hasData(f.id));
+  if(!ids.length) return '';
+  const head='<tr><th>Flower (\u20B9/kg)</th>'+last7.map((d,i)=>'<th class="'+(i===last7.length-1?'now':'')+'">'+dayLabel(d.date)+'</th>').join('')+'<th>Week</th></tr>';
+  const rows=ids.map(f=>{
+    const v=last7.map(d=>d.rates[f.id]?avg(d.rates[f.id]):null);
+    const nn=v.filter(x=>x!=null);
+    let wc='\u2013',cls='';
+    if(nn.length>1){ const p=(nn[nn.length-1]/nn[0]-1)*100; if(Math.abs(p)>=0.05){cls=p>0?'up':'down'; wc=(p>0?'\u25B2 ':'\u25BC ')+Math.abs(p).toFixed(1)+'%';} else wc='Flat'; }
+    return '<tr><td><span class="fd"><span class="dot" style="background:var(--c-'+f.id+')"></span>'+f.en+'</span></td>'+
+      v.map((x,i)=>'<td class="'+(i===v.length-1?'now':'')+'">'+(x==null?'<span class="muted">\u2013</span>':Math.round(x).toLocaleString('en-IN'))+'</td>').join('')+
+      '<td class="'+cls+'">'+wc+'</td></tr>';
+  }).join('');
+  return '<section><div class="sec-h"><h2>Last '+last7.length+' days</h2><span class="sub">Daily average of low and high rate</span></div><div class="tbl"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div></section>';
+}
+
+/* ---------- share text ---------- */
+function shareText(){
+  if(!latest) return '';
+  const lines=['Chikkaballapur Flowers Market \u2013 '+longDate(latest.date)];
+  FLOWERS.forEach(f=>{
+    const r=latest.rates[f.id]; if(!r) return;
+    lines.push(f.en+' ('+f.kn+'): '+inr(avg(r))+'/kg'+(r[0]!==r[1]?' ('+inr(r[0])+'\u2013'+inr(r[1])+')':''));
+  });
+  if(latest.note) lines.push(latest.note);
+  return lines.join('\n');
+}
+
+/* ---------- page ---------- */
+function render(){
+  const motif='<span class="motif" aria-hidden="true">'+FLOWERS.map(f=>'<i style="background:var(--c-'+f.id+')"></i>').join('')+'</span>';
+  let asof='';
+  if(latest){
+    const fresh=latest.date===TODAY;
+    asof='<div class="asof '+(fresh?'':'stale')+'"><span class="live"></span>'+(fresh?'Today \u00B7 '+esc(longDate(latest.date)):'Latest rates \u00B7 '+esc(longDate(latest.date)))+'</div>';
+  }
+  let html='<div class="wrap"><header class="top"><div class="brand"><div class="kn">'+motif+'\u0C9A\u0CBF\u0C95\u0CCD\u0C95\u0CAC\u0CB3\u0CCD\u0CB3\u0CBE\u0CAA\u0CC1\u0CB0 \u0CB9\u0CC2\u0CB5\u0CBF\u0CA8 \u0CAE\u0CBE\u0CB0\u0CC1\u0C95\u0C9F\u0CCD\u0C9F\u0CC6</div><h1>Chikkaballapur Flowers Market</h1></div>'+asof+'</header>';
+  if(state.sample) html+='<div class="banner"><b>Sample prices.</b> These are not real market rates. Real rates appear once the Google Sheet is connected.</div>';
+  if(!latest){
+    html+='<p class="empty">'+(state.error?'Could not load the latest rates. Please try again in a minute.':'No prices yet. Today\u2019s rates will appear here once they are added.')+'</p>';
+  }else{
+    if(latest.date!==TODAY) html+='<div class="note"><span class="tag">Heads up</span><span>Today\u2019s rates have not been posted yet. Showing the latest rates from '+esc(shortDate(latest.date))+'.</span></div>';
+    if(latest.note) html+='<div class="note"><span class="tag">Market note</span><span>'+esc(latest.note)+'</span></div>';
+    html+='<section><div class="sec-h"><h2>'+(latest.date===TODAY?'Today\u2019s rates':'Latest rates')+' <span class="kn muted" style="font-size:14px;font-weight:600">\u0C87\u0C82\u0CA6\u0CBF\u0CA8 \u0CA6\u0CB0</span></h2><span class="sub">\u20B9 per kg \u00B7 average of low and high</span></div><div class="board">'+FLOWERS.map(cardHTML).join('')+'</div></section>';
+    html+=pulseHTML();
+    html+='<section><div class="sec-h"><h2>7-day price chart</h2><span class="sub">Tap or hover a day for exact rates</span></div><div class="panel"><div class="ctrls"><div class="chips" id="chips" role="group" aria-label="Flowers on the chart">'+
+      FLOWERS.filter(f=>hasData(f.id)).map(f=>'<button type="button" class="chip" data-id="'+f.id+'" aria-pressed="false" style="color:var(--c-'+f.id+')"><i></i><span style="color:var(--ink)">'+f.en+'</span></button>').join('')+
+      '</div><div class="seg" id="modes" role="group" aria-label="Chart units"><button type="button" data-m="price" aria-pressed="true">\u20B9 per kg</button><button type="button" data-m="index" aria-pressed="false">% change</button></div></div>'+
+      '<div id="chart"><div id="cv"></div><div id="tip" class="tip" hidden></div></div>'+
+      '<p class="cap" id="cap"></p></div></section>';
+    html+=tableHTML();
+    html+='<section><div class="actions"><button type="button" class="btn" id="copy">Copy today\u2019s rates</button><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareText())+'">Share on WhatsApp</a></div><textarea id="copybox" hidden readonly aria-label="Rates text"></textarea></section>';
+  }
+    html+='<footer class="foot"><span>Rates are in \u20B9 per kg and are entered by the market page owner.</span>'+(state.updated?'<span>Last updated '+esc(new Date(state.updated).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+' IST</span>':'')+'</footer></div>';
+  $('app').innerHTML=html;
+  if(latest) wireChart();
+  const copy=$('copy');
+  if(copy) copy.onclick=async()=>{
+    const t=shareText();
+    try{ await navigator.clipboard.writeText(t); copy.textContent='Copied'; setTimeout(()=>{copy.textContent='Copy today\u2019s rates';},1800); }
+    catch(e){ const b=$('copybox'); b.hidden=false; b.value=t; b.focus(); b.select(); }
+  };
+}
+
+/* ---------- chart ---------- */
+let sel=new Set(),mode='price';
+function niceTicks(mn,mx,n){
+  if(mn===mx){mn-=1;mx+=1;}
+  const raw=(mx-mn)/n,mag=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/mag;
+  const step=(f<=1?1:f<=2?2:f<=5?5:10)*mag;
+  const lo=Math.floor(mn/step+1e-9)*step,hi=Math.ceil(mx/step-1e-9)*step,t=[];
+  for(let v=lo;v<=hi+step*1e-6;v+=step) t.push(Math.round(v*1e6)/1e6);
+  return t;
+}
+function wireChart(){
+  ['marigold','chrysanthemum','rose'].forEach(id=>{ if(hasData(id)) sel.add(id); });
+  if(!sel.size) FLOWERS.filter(f=>hasData(f.id)).slice(0,3).forEach(f=>sel.add(f.id));
+  const syncChips=()=>document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.id)?'true':'false'));
+  syncChips();
+  document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{ sel.has(b.dataset.id)?sel.delete(b.dataset.id):sel.add(b.dataset.id); syncChips(); drawChart(); });
+  document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{ mode=b.dataset.m; document.querySelectorAll('#modes button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); drawChart(); });
+  drawChart();
+  let lastW=$('chart').clientWidth;
+  if(window.ResizeObserver) new ResizeObserver(()=>{ const w=$('chart').clientWidth; if(w!==lastW){lastW=w; drawChart();} }).observe($('chart'));
+}
+function drawChart(){
+  const box=$('chart'),cv=$('cv'),tip=$('tip'); tip.hidden=true;
+  const W=Math.max(280,box.clientWidth),H=W<520?230:280;
+  const m={l:W<520?46:56,r:14,t:12,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,n=last7.length;
+  const ids=FLOWERS.map(f=>f.id).filter(id=>sel.has(id));
+  const S=ids.map(id=>{
+    const raw=last7.map(d=>d.rates[id]?avg(d.rates[id]):null);
+    const base=raw.find(v=>v!=null);
+    return {id,raw,vals:mode==='price'?raw:raw.map(v=>v==null?null:v/base*100)};
+  });
+  $('cap').textContent=mode==='price'?(ids.length===1?'Line is the daily average. The shaded band is the low\u2013high range.':'Line is the daily average of the low and high rate.'):'Each flower starts at 0% on its first day, so cheap and expensive flowers compare fairly.';
+  const all=[];
+  S.forEach(s=>s.vals.forEach(v=>{ if(v!=null) all.push(v); }));
+  const band=mode==='price'&&ids.length===1;
+  if(band) last7.forEach(d=>{ const r=d.rates[ids[0]]; if(r){all.push(r[0],r[1]);} });
+  if(!all.length){ cv.innerHTML='<p class="empty">Pick a flower above to see its chart.</p>'; return; }
+  let lo=Math.min(...all),hi=Math.max(...all);
+  if(mode==='index'){ lo=Math.min(lo,100); hi=Math.max(hi,100); }
+  const pad=(hi-lo)*0.1||hi*0.05||1; lo-=pad; hi+=pad;
+  if(mode==='price') lo=Math.max(lo,0);
+  const ticks=niceTicks(lo,hi,4),t0=ticks[0],t1=ticks[ticks.length-1];
+  const x=i=>n===1?m.l+iw/2:m.l+iw*i/(n-1);
+  const y=v=>m.t+ih*(1-(v-t0)/(t1-t0));
+  const fmt=v=>mode==='price'?inr(v):((v-100)>0?'+':'')+Math.round((v-100)*10)/10+'%';
+  let g='';
+  ticks.forEach(t=>{ g+='<line class="gl'+(mode==='index'&&Math.abs(t-100)<1e-6?' zero':'')+'" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(t).toFixed(1)+'" y2="'+y(t).toFixed(1)+'"/><text class="ax" x="'+(m.l-8)+'" y="'+(y(t)+4).toFixed(1)+'" text-anchor="end">'+fmt(t)+'</text>'; });
+  last7.forEach((d,i)=>{ g+='<text class="ax'+(i===n-1?' now':'')+'" x="'+x(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+dayLabel(d.date)+'</text>'; });
+  if(band){
+    const id=ids[0]; let up='',dn=[];
+    last7.forEach((d,i)=>{ const r=d.rates[id]; if(r){ up+=(up?'L':'M')+x(i).toFixed(1)+' '+y(r[1]).toFixed(1)+' '; dn.push(x(i).toFixed(1)+' '+y(r[0]).toFixed(1)); } });
+    if(dn.length>1) g+='<path d="'+up+'L'+dn.reverse().join(' L')+' Z" style="fill:var(--c-'+id+')" opacity=".16"/>';
+  }
+  S.forEach(s=>{
+    let p='',pen=false;
+    s.vals.forEach((v,i)=>{ if(v==null){pen=false;return;} p+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' '; pen=true; });
+    g+='<path d="'+p+'" fill="none" style="stroke:var(--c-'+s.id+')" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    let lastI=-1;
+    s.vals.forEach((v,i)=>{ if(v!=null){ lastI=i; g+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3" style="fill:var(--c-'+s.id+');stroke:var(--surface)" stroke-width="1.5"/>'; } });
+    if(lastI>=0) g+='<circle cx="'+x(lastI).toFixed(1)+'" cy="'+y(s.vals[lastI]).toFixed(1)+'" r="5.5" style="fill:var(--c-'+s.id+';stroke:var(--surface)" stroke-width="2"/>';
+  });
+  cv.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Price chart for the last '+n+' days. The table below has the same numbers.">'+g+'<g id="hov"></g><rect id="hit" x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'" fill="transparent"/></svg>';
+  const hov=$('hov'),hit=$('hit');
+  const show=ev=>{
+    const rect=hit.getBoundingClientRect();
+    const px=ev.clientX-rect.left;
+    let i=n===1?0:Math.round(px/iw*(n-1)); i=Math.max(0,Math.min(n-1,i));
+    let h='<line x1="'+x(i).toFixed(1)+'" x2="'+x(i).toFixed(1)+'" y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="var(--ink2)" stroke-dasharray="3 3"/>';
+    let rows='';
+    S.forEach(s=>{ const v=s.vals[i]; if(v==null) return;
+      h+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="6" style="fill:var(--c-'+s.id+');stroke:var(--surface)" stroke-width="2"/>';
+      const r=last7[i].rates[s.id];
+      rows+='<div><span><i style="background:var(--c-'+s.id+')"></i>'+fOf(s.id).en+'</span><span>'+(mode==='price'?inr(v):fmt(v))+(mode==='price'&&r&&r[0]!==r[1]?' <span style="opacity:.7">('+Math.round(r[0])+'\u2013'+Math.round(r[1])+')</span>':'')+'</span></div>';
+    });
+    hov.innerHTML=h;
+    tip.innerHTML='<b>'+esc(longDate(last7[i].date))+'</b>'+(rows||'<div>No rate this day</div>');
+    tip.hidden=false;
+    const tw=tip.offsetWidth,cx=x(i);
+    tip.style.left=Math.max(0,Math.min(W-tw,cx>W*0.55?cx-tw-12:cx+12))+'px';
+  };
+  const hide=()=>{ hov.innerHTML=''; tip.hidden=true; };
+  hit.addEventListener('pointermove',show);
+  hit.addEventListener('pointerdown',show);
+  hit.addEventListener('pointerleave',hide);
+  hit.addEventListener('pointercancel',hide);
+}
+
+render();
+}
+
+/* ---------- load rates from the Google Sheet ---------- */
+function parseCSV(text){
+  const rows=[];let row=[],cur='',q=false;
+  text=text.replace(/^\uFEFF/,'');
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(cur);cur=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(cur);cur='';rows.push(row);row=[]; }
+    else cur+=c;
+  }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function ymd(y,m,d){
+  y=+y;m=+m;d=+d;
+  if(!y||m<1||m>12||d<1||d>31) return null;
+  return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+}
+function normDate(s){
+  s=String(s||'').trim(); let m;
+  if((m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))) return ymd(m[1],m[2],m[3]);
+  if((m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/))){
+    let a=+m[1],b=+m[2],y=+m[3]; if(y<100) y+=2000;
+    let d=a,mo=b; if(b>12&&a<=12){ d=b; mo=a; }
+    return ymd(y,mo,d);
+  }
+  const t=new Date(s);
+  return isNaN(t.getTime())?null:ymd(t.getFullYear(),t.getMonth()+1,t.getDate());
+}
+function buildState(rows){
+  if(!rows.length) return {sample:false,days:[]};
+  const head=rows[0].map(h=>h.trim().toLowerCase());
+  const find=p=>head.findIndex(p);
+  const dI=find(h=>h==='date'),nI=find(h=>h==='note');
+  if(dI<0) throw new Error('The sheet needs a column named date');
+  const cols=FLOWERS.map(f=>({f,lo:find(h=>h.includes(f.id)&&h.includes('low')),hi:find(h=>h.includes(f.id)&&h.includes('high')),one:find(h=>h===f.id)}));
+  const byDate={};
+  rows.slice(1).forEach(r=>{
+    const date=normDate(r[dI]); if(!date) return;
+    const num=i=>{ if(i<0) return null; const v=parseFloat(String(r[i]||'').replace(/[^0-9.]/g,'')); return isFinite(v)?v:null; };
+    const rates={};
+    cols.forEach(c=>{
+      let lo=num(c.lo),hi=num(c.hi); const one=num(c.one);
+      if(lo==null&&hi==null&&one!=null){ lo=one; hi=one; }
+      if(lo==null&&hi==null) return;
+      if(lo==null) lo=hi; if(hi==null) hi=lo;
+      if(lo>hi){ const x=lo; lo=hi; hi=x; }
+      rates[c.f.id]=[lo,hi];
+    });
+    if(!Object.keys(rates).length) return;
+    const e={date,rates}; const note=nI>=0?String(r[nI]||'').trim().slice(0,140):''; if(note) e.note=note;
+    byDate[date]=e;
+  });
+  return {sample:false,days:Object.keys(byDate).map(k=>byDate[k]).sort((a,b)=>a.date<b.date?-1:1).slice(-MAXDAYS)};
+}
+async function load(){
+  let sample; try{ sample=JSON.parse($('state').textContent); }catch(e){ sample={sample:false,days:[]}; }
+  if(!SHEET_CSV_URL){ start(sample); return; }
+  $('app').innerHTML='<div class="wrap"><p class="empty">Loading today\u2019s rates\u2026</p></div>';
+  try{
+    const u=SHEET_CSV_URL+(SHEET_CSV_URL.indexOf('?')<0?'?':'&')+'t='+Date.now();
+    const r=await fetch(u,{cache:'no-store'});
+    if(!r.ok) throw new Error('http '+r.status);
+    start(buildState(parseCSV(await r.text())));
+  }catch(e){ start({sample:false,days:[],error:true}); }
+}
+load();
+})();
+</script>
+</body>
+</html>
