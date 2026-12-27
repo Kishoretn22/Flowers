@@ -314,7 +314,7 @@ function bloomHTML(id){
 }
 /* Photos: your own file in the photos folder wins (photos/rose.jpg, photos/mari-gold.jpg).
    Otherwise a Wikimedia Commons photo is used where one is listed, else the drawn blossom. */
-const STOCK={rose:'Rose_flower.jpg',marigold:'Aztec_Marigold_Tagetes_erecta.jpg'};
+const STOCK={};
 const stockName=id=>STOCK[id.replace(/-/g,'')];
 function photoHTML(id){
   const list=['jpg','jpeg','png','JPG'].map(x=>'photos/'+encodeURIComponent(id)+'.'+x);
