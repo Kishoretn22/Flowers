@@ -175,7 +175,7 @@ input[type=number],input[type=date],input[type=text]{width:100%;font:15px var(--
 (function(){
 'use strict';
 // ---------------------------------------------------------------
-// STEP 3 of the setup: paste your published Google Sheet CSV link
+// Paste your Google Sheet link (shared as "Anyone with the link: Viewer")
 // between the quotes on the next line, then save (commit) this file.
 const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/12cn1wvQMqbGQHXp0L9wElbyu6pH3z1bZtUeYBFYPVE0/edit?usp=drivesdk';
 // ---------------------------------------------------------------
@@ -306,6 +306,26 @@ function tableHTML(){
   return '<section><div class="sec-h"><h2>Last '+last7.length+' days</h2><span class="sub">Daily average of low and high rate</span></div><div class="tbl"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div></section>';
 }
 
+/* ---------- sale calculator ---------- */
+function calcHTML(){
+  const list=FLOWERS.filter(f=>latest.rates[f.id]);
+  if(!list.length) return '';
+  return '<section><div class="sec-h"><h2>Sale calculator</h2><span class="sub">Uses rates of '+esc(shortDate(latest.date))+'</span></div><div class="panel"><div class="row">'+
+    '<div class="f grow"><label for="calc-f">Flower</label><select id="calc-f" style="font:15px var(--font-body);padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">'+list.map(f=>'<option value="'+f.id+'">'+f.en+' ('+f.kn+')</option>').join('')+'</select></div>'+
+    '<div class="f"><label for="calc-kg">Weight (kg)</label><input type="number" id="calc-kg" inputmode="decimal" min="0" step="any" value="10"></div></div>'+
+    '<div class="price" id="calc-out" aria-live="polite"></div><div class="rng" id="calc-rng"></div></div></section>';
+}
+function wireCalc(){
+  const s=$('calc-f'),k=$('calc-kg');
+  if(!s) return;
+  const run=()=>{
+    const r=latest.rates[s.value],kg=Math.max(0,Number(k.value)||0);
+    $('calc-out').textContent=inr(avg(r)*kg);
+    $('calc-rng').textContent='Between '+inr(r[0]*kg)+' and '+inr(r[1]*kg)+', before commission and transport';
+  };
+  s.onchange=run; k.oninput=run; run();
+}
+
 /* ---------- share text ---------- */
 function shareText(){
   if(!latest) return '';
@@ -341,11 +361,12 @@ function render(){
       '<div id="chart"><div id="cv"></div><div id="tip" class="tip" hidden></div></div>'+
       '<p class="cap" id="cap"></p></div></section>';
     html+=tableHTML();
+    html+=calcHTML();
     html+='<section><div class="actions"><button type="button" class="btn" id="copy">Copy today\u2019s rates</button><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareText())+'">Share on WhatsApp</a></div><textarea id="copybox" hidden readonly aria-label="Rates text"></textarea></section>';
   }
     html+='<footer class="foot"><span>Rates are in \u20B9 per kg and are entered by the market page owner.</span>'+(state.updated?'<span>Last updated '+esc(new Date(state.updated).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+' IST</span>':'')+'</footer></div>';
   $('app').innerHTML=html;
-  if(latest) wireChart();
+  if(latest){ wireChart(); wireCalc(); }
   const copy=$('copy');
   if(copy) copy.onclick=async()=>{
     const t=shareText();
@@ -501,12 +522,18 @@ function buildState(rows){
   });
   return {sample:false,days:Object.keys(byDate).map(k=>byDate[k]).sort((a,b)=>a.date<b.date?-1:1).slice(-MAXDAYS)};
 }
+/* A normal sheet link (.../edit) is turned into its CSV address. A published CSV link is used as it is. */
+function csvURL(u){
+  const m=u.match(/\/spreadsheets\/d\/([A-Za-z0-9_-]{20,})/);
+  return m?'https://docs.google.com/spreadsheets/d/'+m[1]+'/gviz/tq?tqx=out:csv&headers=1':u;
+}
 async function load(){
   let sample; try{ sample=JSON.parse($('state').textContent); }catch(e){ sample={sample:false,days:[]}; }
   if(!SHEET_CSV_URL){ start(sample); return; }
   $('app').innerHTML='<div class="wrap"><p class="empty">Loading today\u2019s rates\u2026</p></div>';
   try{
-    const u=SHEET_CSV_URL+(SHEET_CSV_URL.indexOf('?')<0?'?':'&')+'t='+Date.now();
+    const base=csvURL(SHEET_CSV_URL);
+    const u=base+(base.indexOf('?')<0?'?':'&')+'t='+Date.now();
     const r=await fetch(u,{cache:'no-store'});
     if(!r.ok) throw new Error('http '+r.status);
     start(buildState(parseCSV(await r.text())));
