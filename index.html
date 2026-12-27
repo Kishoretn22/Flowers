@@ -364,6 +364,15 @@ function wireCalc(){
   s.onchange=run; k.oninput=run; run();
 }
 
+/* ---------- market location ---------- */
+const MAP_LINK='https://maps.app.goo.gl/gc6mLZMZoT9ptaPD8';
+const MAP_POINT='13.403339,77.730383';
+function placeHTML(){
+  return '<section id="location"><div class="sec-h"><h2>Visit the market <span class="kn muted" style="font-size:14px;font-weight:600">ಮಾರುಕಟ್ಟೆ ಸ್ಥಳ</span></h2><span class="sub">Chikkaballapur, Karnataka</span></div>'+
+    '<div class="panel"><iframe title="Map showing the flower market" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:280px;border:0;border-radius:14px" src="https://maps.google.com/maps?q='+MAP_POINT+'&z=15&output=embed"></iframe>'+
+    '<div class="actions"><a class="btn primary" target="_blank" rel="noopener" href="'+MAP_LINK+'">Get directions</a></div></div></section>';
+}
+
 /* ---------- share text ---------- */
 function shareText(){
   if(!latest) return '';
@@ -373,6 +382,7 @@ function shareText(){
     lines.push(f.en+(f.kn?' ('+f.kn+')':'')+': '+inr(avg(r))+'/kg'+(r[0]!==r[1]?' ('+inr(r[0])+'\u2013'+inr(r[1])+')':''));
   });
   if(latest.note) lines.push(latest.note);
+  lines.push('Location: '+MAP_LINK);
   return lines.join('\n');
 }
 
@@ -383,7 +393,7 @@ function render(){
     const fresh=latest.date===TODAY;
     asof='<div class="asof '+(fresh?'':'stale')+'"><span class="live"></span>'+(fresh?'Today \u00B7 '+esc(longDate(latest.date)):'Latest rates \u00B7 '+esc(longDate(latest.date)))+'</div>';
   }
-  let html='<div class="wrap"><header class="hero"><div class="garland" aria-hidden="true"></div><div class="kn">\u0C9A\u0CBF\u0C95\u0CCD\u0C95\u0CAC\u0CB3\u0CCD\u0CB3\u0CBE\u0CAA\u0CC1\u0CB0 \u0CB9\u0CC2\u0CB5\u0CBF\u0CA8 \u0CAE\u0CBE\u0CB0\u0CC1\u0C95\u0C9F\u0CCD\u0C9F\u0CC6</div><h1>Chikkaballapur Flowers Market</h1><p>Daily flower rates, straight from the market</p>'+asof+'</header>';
+  let html='<div class="wrap"><header class="hero"><div class="garland" aria-hidden="true"></div><div class="kn">\u0C9A\u0CBF\u0C95\u0CCD\u0C95\u0CAC\u0CB3\u0CCD\u0CB3\u0CBE\u0CAA\u0CC1\u0CB0 \u0CB9\u0CC2\u0CB5\u0CBF\u0CA8 \u0CAE\u0CBE\u0CB0\u0CC1\u0C95\u0C9F\u0CCD\u0C9F\u0CC6</div><h1>Chikkaballapur Flowers Market</h1><p>Daily flower rates, straight from the market · <a href="'+MAP_LINK+'" target="_blank" rel="noopener" style="color:#FFD58A">📍 Location</a></p>'+asof+'</header>';
   if(state.sample) html+='<div class="banner"><b>Sample prices.</b> These are not real market rates. Real rates appear once the Google Sheet is connected.</div>';
   if(!latest){
     html+='<p class="empty">'+(state.error?'Could not load the latest rates. Please try again in a minute.':'No prices yet. Today\u2019s rates will appear here once they are added.')+'</p>';
@@ -401,6 +411,7 @@ function render(){
     html+=calcHTML();
     html+='<section><div class="actions"><button type="button" class="btn" id="copy">Copy today\u2019s rates</button><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareText())+'">Share on WhatsApp</a></div><textarea id="copybox" hidden readonly aria-label="Rates text"></textarea></section>';
   }
+    html+=placeHTML();
     html+='<footer class="foot"><span>Rates are in \u20B9 per kg and are entered by the market page owner.</span>'+(state.updated?'<span>Last updated '+esc(new Date(state.updated).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+' IST</span>':'')+'</footer></div>';
   $('app').innerHTML=html;
   if(latest){ wireChart(); wireCalc(); }
