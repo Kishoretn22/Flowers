@@ -210,7 +210,9 @@ select,input{max-width:100%}
 // ---------------------------------------------------------------
 // Paste your Google Sheet link (shared as "Anyone with the link: Viewer")
 // between the quotes on the next line, then save (commit) this file.
-const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/12cn1wvQMqbGQHXp0L9wElbyu6pH3z1bZtUeYBFYPVE0/edit?usp=drivesdk';
+const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/1vFmcrIgHCVEgEBE2x84-sC5fhzzJSNAprW5zqmYc1VA/edit';
+// The earlier sheet, used only while the one above cannot be read.
+const OLD_SHEET_URL='https://docs.google.com/spreadsheets/d/12cn1wvQMqbGQHXp0L9wElbyu6pH3z1bZtUeYBFYPVE0/edit?usp=drivesdk';
 // ---------------------------------------------------------------
 let FLOWERS=[
   {id:'marigold',en:'Marigold',kn:'ಚೆಂಡು ಹೂ'},
@@ -571,6 +573,28 @@ function flowersFromHeadings(head){
   });
   return out;
 }
+/* Column layout: date | flower | low | high | note, one flower per row.
+   It is rearranged here into one row per day. The older one-row-per-day layout also still works. */
+function pivotRows(rows){
+  if(!rows.length) return rows;
+  const head=rows[0].map(h=>h.trim().toLowerCase());
+  const d=head.indexOf('date'),f=head.indexOf('flower'),lo=head.indexOf('low'),hi=head.indexOf('high'),n=head.indexOf('note');
+  if(d<0||f<0) return rows;
+  const names=new Map(),days=new Map();
+  rows.slice(1).forEach(r=>{
+    const date=normDate(r[d]),name=String(r[f]||'').trim(),key=name.toLowerCase();
+    if(!date||!name) return;
+    if(!names.has(key)) names.set(key,name);
+    if(!days.has(date)) days.set(date,{note:'',p:{}});
+    const day=days.get(date);
+    day.p[key]=[lo<0?'':r[lo]||'',hi<0?'':r[hi]||''];
+    if(n>=0&&!day.note) day.note=String(r[n]||'').trim();
+  });
+  const keys=Array.from(names.keys());
+  const out=[['date','note'].concat(...keys.map(k=>[names.get(k)+' low',names.get(k)+' high']))];
+  days.forEach((day,date)=>out.push([date,day.note].concat(...keys.map(k=>day.p[k]||['','']))));
+  return out;
+}
 function buildState(rows){
   if(!rows.length) return {sample:false,days:[]};
   const head=rows[0].map(h=>h.trim().toLowerCase());
@@ -607,13 +631,16 @@ async function load(){
   let sample; try{ sample=JSON.parse($('state').textContent); }catch(e){ sample={sample:false,days:[]}; }
   if(!SHEET_CSV_URL){ start(sample); return; }
   $('app').innerHTML='<div class="wrap"><p class="empty">Loading today\u2019s rates\u2026</p></div>';
-  try{
-    const base=csvURL(SHEET_CSV_URL);
-    const u=base+(base.indexOf('?')<0?'?':'&')+'t='+Date.now();
-    const r=await fetch(u,{cache:'no-store'});
-    if(!r.ok) throw new Error('http '+r.status);
-    start(buildState(parseCSV(await r.text())));
-  }catch(e){ start({sample:false,days:[],error:true}); }
+  for(const link of [SHEET_CSV_URL,OLD_SHEET_URL]){
+    try{
+      const base=csvURL(link);
+      const r=await fetch(base+(base.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'});
+      if(!r.ok) throw new Error('http '+r.status);
+      start(buildState(pivotRows(parseCSV(await r.text()))));
+      return;
+    }catch(e){}
+  }
+  start({sample:false,days:[],error:true});
 }
 load();
 })();
