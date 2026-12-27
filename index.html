@@ -12,28 +12,28 @@ img{max-width:100%}
 [hidden]{display:none!important}
 </style>
 <style id="pagestyle">
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&family=Mukta:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap");
 /* Layout: one calm column. Header, rate board (2-up on phone, 3-up on desktop), movers, 7-day chart, weekly table, editor-only entry form. */
 :root{
-  --bg:#F1F5EE; --surface:#FFFFFF; --surface2:#E7EEE3; --ink:#14301F; --ink2:#4B6455; --line:#D2DDCD;
-  --accent:#C96A00; --accent-ink:#FFFFFF; --accent-soft:#FCE9D2;
+  --bg:#FFF7EC; --surface:#FFFFFF; --surface2:#FBEBD8; --ink:#2E0F22; --ink2:#7A5468; --line:#F0DCC4;
+  --accent:#D9480F; --accent-ink:#FFFFFF; --accent-soft:#FFE8C7;
   --up:#0F6B3B; --up-bg:#DDF3E4; --down:#A31D12; --down-bg:#FBE0DD; --flat:#4B6455; --flat-bg:#E7EEE3;
   --c-marigold:#C77F00; --c-jasmine:#1F8A7D; --c-crossandra:#D9461F; --c-chrysanthemum:#7C4DC4; --c-rose:#C8245F; --c-tuberose:#2E6FD0;
-  --font-display:'Bricolage Grotesque','Inter','Noto Sans Kannada',system-ui,sans-serif;
-  --font-body:'Inter','Noto Sans Kannada',system-ui,sans-serif;
+  --font-display:'Fraunces','Noto Sans Kannada',system-ui,sans-serif;
+  --font-body:'Mukta','Noto Sans Kannada',system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0F1A13; --surface:#162419; --surface2:#1F3024; --ink:#E6F0E4; --ink2:#9DB5A3; --line:#2B4032;
-    --accent:#F5A524; --accent-ink:#1A1100; --accent-soft:#3A2A0E;
+    --bg:#170A12; --surface:#26121F; --surface2:#35192B; --ink:#FBEAF2; --ink2:#C7A3B7; --line:#46243A;
+    --accent:#FFA62B; --accent-ink:#231000; --accent-soft:#40240F;
     --up:#6EE7A0; --up-bg:#163D27; --down:#FCA5A5; --down-bg:#4A1D1D; --flat:#9DB5A3; --flat-bg:#1F3024;
     --c-marigold:#F5B83D; --c-jasmine:#4FC3B3; --c-crossandra:#FF7A57; --c-chrysanthemum:#B794F4; --c-rose:#F472A6; --c-tuberose:#6BA3FF;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0F1A13; --surface:#162419; --surface2:#1F3024; --ink:#E6F0E4; --ink2:#9DB5A3; --line:#2B4032;
-  --accent:#F5A524; --accent-ink:#1A1100; --accent-soft:#3A2A0E;
+  --bg:#170A12; --surface:#26121F; --surface2:#35192B; --ink:#FBEAF2; --ink2:#C7A3B7; --line:#46243A;
+    --accent:#FFA62B; --accent-ink:#231000; --accent-soft:#40240F;
   --up:#6EE7A0; --up-bg:#163D27; --down:#FCA5A5; --down-bg:#4A1D1D; --flat:#9DB5A3; --flat-bg:#1F3024;
   --c-marigold:#F5B83D; --c-jasmine:#4FC3B3; --c-crossandra:#FF7A57; --c-chrysanthemum:#B794F4; --c-rose:#F472A6; --c-tuberose:#6BA3FF;
   color-scheme:dark;
@@ -164,6 +164,39 @@ input[type=number],input[type=date],input[type=text]{width:100%;font:15px var(--
 .row label{font-size:12px;font-weight:600;color:var(--ink2)}
 .status{font-size:13.5px;min-height:20px}
 .status.err{color:var(--down)} .status.ok{color:var(--up)}
+
+/* ---- festive market theme ---- */
+body{font-size:16px;padding-top:0;background:radial-gradient(1200px 500px at 50% 0,var(--accent-soft),transparent 70%) var(--bg)}
+.wrap{gap:32px}
+h2{font-size:23px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2::before{content:"";width:14px;height:14px;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#FFB000,#E0245E);transform:rotate(45deg);flex:none}
+.hero{position:relative;overflow:hidden;margin-top:12px;border-radius:26px;padding:52px 22px 24px;color:#FFF6E8;background:radial-gradient(420px 260px at 90% 10%,rgba(255,150,0,.45),transparent 70%),linear-gradient(135deg,#5B0E3B,#8E1450 55%,#B8321E);box-shadow:0 18px 40px -18px rgba(91,14,59,.6)}
+.garland{position:absolute;top:0;left:0;right:0;height:36px;background:radial-gradient(circle at 14px 10px,#FFC22E 0 4px,#FF8A00 5px 10px,transparent 11px) 0 0/44px 36px,radial-gradient(circle at 14px 22px,#FFF3D6 0 3px,#F9C9D9 4px 7px,transparent 8px) 22px 0/44px 36px}
+.hero h1{font-size:clamp(32px,8vw,58px);font-weight:900}
+.hero .kn{color:#FFD58A;font-size:16px;font-weight:700}
+.hero p{margin:8px 0 16px;opacity:.88}
+.hero .asof{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .asof .live{background:#6CF29A;box-shadow:0 0 0 4px rgba(108,242,154,.25)}
+.hero .asof.stale .live{background:#FFC22E;box-shadow:none}
+.board{gap:14px}
+.card{border-radius:20px;border:1px solid var(--line);border-top:5px solid var(--c);box-shadow:0 10px 24px -18px rgba(60,10,40,.5);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--surface)),var(--surface) 55%);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(60,10,40,.55)}
+.card .nm{font-size:17px;font-weight:700}
+.bloom{width:40px;height:40px;flex:none}
+.price{font-size:clamp(32px,8vw,42px)}
+.spark{width:120px;height:32px}
+.chip[aria-pressed="true"] i{background:currentColor}
+.c-head>div{min-width:0}
+.nm{overflow-wrap:anywhere}
+@media (max-width:480px){.card{padding:12px}.card .nm{font-size:14px}.bloom{width:30px;height:30px}.c-head{flex-direction:column;align-items:flex-start;gap:4px}}
+.tile{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:16px}
+.panel,.tbl{border-radius:20px;box-shadow:0 10px 24px -20px rgba(60,10,40,.5)}
+.chip,.btn{border-radius:999px}
+.btn{padding:10px 20px}
+#wa{background:#12723F;border-color:#12723F;color:#fff}
+.seg{border-radius:999px}
+select,input{max-width:100%}
+.foot{text-align:center;border-top:1px solid var(--line);padding-top:16px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -245,12 +278,17 @@ function sparkHTML(id){
   const last=pts[pts.length-1];
   return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(fOf(id).en)+' last '+n+' days"><path d="'+path+'" fill="none" style="stroke:var(--c-'+id+')" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(last.i).toFixed(1)+'" cy="'+y(last.v).toFixed(1)+'" r="3" style="fill:var(--c-'+id+')"/></svg>';
 }
+function bloomHTML(id){
+  let p='';
+  for(let i=0;i<8;i++) p+='<ellipse cx="20" cy="9.5" rx="5.5" ry="9" transform="rotate('+(i*45)+' 20 20)"/>';
+  return '<svg class="bloom" viewBox="0 0 40 40" aria-hidden="true"><g style="fill:var(--c-'+id+')" opacity=".85">'+p+'</g><circle cx="20" cy="20" r="6" fill="#FFD54A"/></svg>';
+}
 function headHTML(f){
-  return '<div class="c-head"><span class="dot" style="background:var(--c-'+f.id+')"></span><div><div class="nm">'+f.en+'</div><div class="kn">'+f.kn+'</div></div></div>';
+  return '<div class="c-head">'+bloomHTML(f.id)+'<div><div class="nm">'+f.en+'</div><div class="kn">'+f.kn+'</div></div></div>';
 }
 function cardHTML(f){
   const r=latest.rates[f.id];
-  if(!r) return '<article class="card off">'+headHTML(f)+'<div class="na">No rate posted</div></article>';
+  if(!r) return '<article class="card off" style="--c:var(--c-'+f.id+')">'+headHTML(f)+'<div class="na">No rate posted</div></article>';
   const w=last7.map(d=>d.rates[f.id]).filter(Boolean);
   const wlo=Math.min(...w.map(x=>x[0])),whi=Math.max(...w.map(x=>x[1]));
   const span=whi-wlo;
@@ -258,7 +296,7 @@ function cardHTML(f){
   const width=span?Math.min(Math.max((r[1]-r[0])/span*100,4),100-left):100;
   const a=avg(r);
   const range=r[0]===r[1]?'':inr(r[0])+' \u2013 '+inr(r[1]);
-  return '<article class="card">'+headHTML(f)+
+  return '<article class="card" style="--c:var(--c-'+f.id+')">'+headHTML(f)+
     '<div class="price"><span class="cur">\u20B9</span>'+Math.round(a).toLocaleString('en-IN')+'<span class="unit">/kg</span></div>'+
     '<div class="rng">'+(range||'Single rate')+'</div>'+
     '<div class="bar" title="Where today sits in this week\'s range"><i style="left:'+left.toFixed(1)+'%;width:'+width.toFixed(1)+'%;background:var(--c-'+f.id+')"></i></div>'+
@@ -340,13 +378,12 @@ function shareText(){
 
 /* ---------- page ---------- */
 function render(){
-  const motif='<span class="motif" aria-hidden="true">'+FLOWERS.map(f=>'<i style="background:var(--c-'+f.id+')"></i>').join('')+'</span>';
   let asof='';
   if(latest){
     const fresh=latest.date===TODAY;
     asof='<div class="asof '+(fresh?'':'stale')+'"><span class="live"></span>'+(fresh?'Today \u00B7 '+esc(longDate(latest.date)):'Latest rates \u00B7 '+esc(longDate(latest.date)))+'</div>';
   }
-  let html='<div class="wrap"><header class="top"><div class="brand"><div class="kn">'+motif+'\u0C9A\u0CBF\u0C95\u0CCD\u0C95\u0CAC\u0CB3\u0CCD\u0CB3\u0CBE\u0CAA\u0CC1\u0CB0 \u0CB9\u0CC2\u0CB5\u0CBF\u0CA8 \u0CAE\u0CBE\u0CB0\u0CC1\u0C95\u0C9F\u0CCD\u0C9F\u0CC6</div><h1>Chikkaballapur Flowers Market</h1></div>'+asof+'</header>';
+  let html='<div class="wrap"><header class="hero"><div class="garland" aria-hidden="true"></div><div class="kn">\u0C9A\u0CBF\u0C95\u0CCD\u0C95\u0CAC\u0CB3\u0CCD\u0CB3\u0CBE\u0CAA\u0CC1\u0CB0 \u0CB9\u0CC2\u0CB5\u0CBF\u0CA8 \u0CAE\u0CBE\u0CB0\u0CC1\u0C95\u0C9F\u0CCD\u0C9F\u0CC6</div><h1>Chikkaballapur Flowers Market</h1><p>Daily flower rates, straight from the market</p>'+asof+'</header>';
   if(state.sample) html+='<div class="banner"><b>Sample prices.</b> These are not real market rates. Real rates appear once the Google Sheet is connected.</div>';
   if(!latest){
     html+='<p class="empty">'+(state.error?'Could not load the latest rates. Please try again in a minute.':'No prices yet. Today\u2019s rates will appear here once they are added.')+'</p>';
@@ -367,6 +404,7 @@ function render(){
     html+='<footer class="foot"><span>Rates are in \u20B9 per kg and are entered by the market page owner.</span>'+(state.updated?'<span>Last updated '+esc(new Date(state.updated).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+' IST</span>':'')+'</footer></div>';
   $('app').innerHTML=html;
   if(latest){ wireChart(); wireCalc(); }
+  const tb=document.querySelector('.tbl'); if(tb) tb.scrollLeft=tb.scrollWidth; /* show today on small screens */
   const copy=$('copy');
   if(copy) copy.onclick=async()=>{
     const t=shareText();
@@ -434,7 +472,7 @@ function drawChart(){
     g+='<path d="'+p+'" fill="none" style="stroke:var(--c-'+s.id+')" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
     let lastI=-1;
     s.vals.forEach((v,i)=>{ if(v!=null){ lastI=i; g+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3" style="fill:var(--c-'+s.id+');stroke:var(--surface)" stroke-width="1.5"/>'; } });
-    if(lastI>=0) g+='<circle cx="'+x(lastI).toFixed(1)+'" cy="'+y(s.vals[lastI]).toFixed(1)+'" r="5.5" style="fill:var(--c-'+s.id+';stroke:var(--surface)" stroke-width="2"/>';
+    if(lastI>=0) g+='<circle cx="'+x(lastI).toFixed(1)+'" cy="'+y(s.vals[lastI]).toFixed(1)+'" r="5.5" style="fill:var(--c-'+s.id+');stroke:var(--surface)" stroke-width="2"/>';
   });
   cv.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Price chart for the last '+n+' days. The table below has the same numbers.">'+g+'<g id="hov"></g><rect id="hit" x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'" fill="transparent"/></svg>';
   const hov=$('hov'),hit=$('hit');
