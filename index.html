@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chikkaballapur Flowers Market</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#8E1450">
+<meta name="apple-mobile-web-app-title" content="Flower Rates">
 <meta name="description" content="Daily flower rates for the Chikkaballapur flowers market: today's price per kg, a 7-day price chart and market movers.">
 <style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -229,6 +234,24 @@ const inr=n=>'\u20B9'+Math.round(n).toLocaleString('en-IN');
 const avg=r=>(r[0]+r[1])/2;
 const fOf=id=>FLOWERS.find(f=>f.id===id);
 
+/* ---------- add to home screen ---------- */
+let installEvent=null;
+const installed=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installEvent=e; });
+window.addEventListener('appinstalled',()=>{ const b=$('a2hs'); if(b) b.remove(); });
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+function wireInstall(){
+  const b=$('a2hs'),help=$('a2hs-help');
+  if(!b) return;
+  if(installed()){ b.remove(); return; }
+  b.onclick=async()=>{
+    if(installEvent){ const e=installEvent; installEvent=null; e.prompt(); return; }
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    help.textContent=ios?'In Safari, tap the Share button, then "Add to Home Screen".':'Tap the browser menu (\u22EE), then "Add to Home screen". If you opened this from WhatsApp, open it in Chrome first.';
+    help.hidden=false;
+  };
+}
+
 function start(raw){
 let state={sample:false,days:[]};
 try{
@@ -395,7 +418,7 @@ function render(){
     const fresh=latest.date===TODAY;
     asof='<div class="asof '+(fresh?'':'stale')+'"><span class="live"></span>'+(fresh?'Today \u00B7 '+esc(longDate(latest.date)):'Latest rates \u00B7 '+esc(longDate(latest.date)))+'</div>';
   }
-  let html='<div class="wrap"><header class="hero"><div class="garland" aria-hidden="true"></div><div class="kn">\u0C9A\u0CBF\u0C95\u0CCD\u0C95\u0CAC\u0CB3\u0CCD\u0CB3\u0CBE\u0CAA\u0CC1\u0CB0 \u0CB9\u0CC2\u0CB5\u0CBF\u0CA8 \u0CAE\u0CBE\u0CB0\u0CC1\u0C95\u0C9F\u0CCD\u0C9F\u0CC6</div><h1>Chikkaballapur Flowers Market</h1><p>Daily flower rates, straight from the market · <a href="'+MAP_LINK+'" target="_blank" rel="noopener" style="color:#FFD58A">📍 Location</a></p>'+asof+'</header>';
+  let html='<div class="wrap"><header class="hero"><div class="garland" aria-hidden="true"></div><div class="kn">\u0C9A\u0CBF\u0C95\u0CCD\u0C95\u0CAC\u0CB3\u0CCD\u0CB3\u0CBE\u0CAA\u0CC1\u0CB0 \u0CB9\u0CC2\u0CB5\u0CBF\u0CA8 \u0CAE\u0CBE\u0CB0\u0CC1\u0C95\u0C9F\u0CCD\u0C9F\u0CC6</div><h1>Chikkaballapur Flowers Market</h1><p>Daily flower rates, straight from the market · <a href="'+MAP_LINK+'" target="_blank" rel="noopener" style="color:#FFD58A">📍 Location</a></p>'+asof+' <button type="button" class="btn" id="a2hs" style="margin-top:10px;display:flex;background:#FFC22E;border-color:#FFC22E;color:#3A0A24">\uD83D\uDCF2 Add to Home Screen</button><div id="a2hs-help" role="status" hidden style="margin-top:10px;font-size:14px"></div></header>';
   if(state.sample) html+='<div class="banner"><b>Sample prices.</b> These are not real market rates. Real rates appear once the Google Sheet is connected.</div>';
   if(!latest){
     html+='<p class="empty">'+(state.error?'Could not load the latest rates. Please try again in a minute.':'No prices yet. Today\u2019s rates will appear here once they are added.')+'</p>';
@@ -416,6 +439,7 @@ function render(){
     html+=placeHTML();
     html+='<footer class="foot"><span>Rates are in \u20B9 per kg and are entered by the market page owner.</span>'+(state.updated?'<span>Last updated '+esc(new Date(state.updated).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+' IST</span>':'')+'</footer></div>';
   $('app').innerHTML=html;
+  wireInstall();
   if(latest){ wireChart(); wireCalc(); }
   const tb=document.querySelector('.tbl'); if(tb) tb.scrollLeft=tb.scrollWidth; /* show today on small screens */
   const copy=$('copy');
