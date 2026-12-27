@@ -179,7 +179,7 @@ input[type=number],input[type=date],input[type=text]{width:100%;font:15px var(--
 // between the quotes on the next line, then save (commit) this file.
 const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/12cn1wvQMqbGQHXp0L9wElbyu6pH3z1bZtUeYBFYPVE0/edit?usp=drivesdk';
 // ---------------------------------------------------------------
-const FLOWERS=[
+let FLOWERS=[
   {id:'marigold',en:'Marigold',kn:'ಚೆಂಡು ಹೂ'},
   {id:'jasmine',en:'Jasmine',kn:'ಮಲ್ಲಿಗೆ'},
   {id:'crossandra',en:'Crossandra',kn:'ಕನಕಾಂಬರ'},
@@ -311,7 +311,7 @@ function calcHTML(){
   const list=FLOWERS.filter(f=>latest.rates[f.id]);
   if(!list.length) return '';
   return '<section><div class="sec-h"><h2>Sale calculator</h2><span class="sub">Uses rates of '+esc(shortDate(latest.date))+'</span></div><div class="panel"><div class="row">'+
-    '<div class="f grow"><label for="calc-f">Flower</label><select id="calc-f" style="font:15px var(--font-body);padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">'+list.map(f=>'<option value="'+f.id+'">'+f.en+' ('+f.kn+')</option>').join('')+'</select></div>'+
+    '<div class="f grow"><label for="calc-f">Flower</label><select id="calc-f" style="font:15px var(--font-body);padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">'+list.map(f=>'<option value="'+f.id+'">'+f.en+(f.kn?' ('+f.kn+')':'')+'</option>').join('')+'</select></div>'+
     '<div class="f"><label for="calc-kg">Weight (kg)</label><input type="number" id="calc-kg" inputmode="decimal" min="0" step="any" value="10"></div></div>'+
     '<div class="price" id="calc-out" aria-live="polite"></div><div class="rng" id="calc-rng"></div></div></section>';
 }
@@ -332,7 +332,7 @@ function shareText(){
   const lines=['Chikkaballapur Flowers Market \u2013 '+longDate(latest.date)];
   FLOWERS.forEach(f=>{
     const r=latest.rates[f.id]; if(!r) return;
-    lines.push(f.en+' ('+f.kn+'): '+inr(avg(r))+'/kg'+(r[0]!==r[1]?' ('+inr(r[0])+'\u2013'+inr(r[1])+')':''));
+    lines.push(f.en+(f.kn?' ('+f.kn+')':'')+': '+inr(avg(r))+'/kg'+(r[0]!==r[1]?' ('+inr(r[0])+'\u2013'+inr(r[1])+')':''));
   });
   if(latest.note) lines.push(latest.note);
   return lines.join('\n');
@@ -496,13 +496,40 @@ function normDate(s){
   const t=new Date(s);
   return isNaN(t.getTime())?null:ymd(t.getFullYear(),t.getMonth()+1,t.getDate());
 }
+/* The flower list comes from the sheet headings: "<Name> low" and "<Name> high", or just "<Name>".
+   A Kannada name can be added in brackets: "Aster (ಆಸ್ಟರ್) low". */
+const PALETTE=['#8A8F00','#B0552B','#0E8FB0','#A23FA8','#5F8F2F','#D0456B','#5566D6','#9A6B00'];
+function flowersFromHeadings(head){
+  const known=FLOWERS.slice(),map={},out=[];
+  head.forEach((raw,i)=>{
+    let t=String(raw).replace(/[<>&"'`\\]/g,'').trim();
+    if(!t||/^(date|note)$/i.test(t)) return;
+    let kind='one';
+    const m=t.match(/^(.*?)[\s_-]+(low|high)$/i);
+    if(m){ t=m[1].trim(); kind=m[2].toLowerCase()==='low'?'lo':'hi'; }
+    let kn='';
+    const k=t.match(/^(.*?)\s*\((.*)\)$/);
+    if(k){ t=k[1].trim(); kn=k[2].trim(); }
+    const id=t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'');
+    if(!id) return;
+    if(!map[id]){
+      const old=known.find(f=>f.id===id);
+      if(!old) document.documentElement.style.setProperty('--c-'+id,PALETTE[out.filter(c=>!c.isKnown).length%PALETTE.length]);
+      map[id]={f:{id,en:t.charAt(0).toUpperCase()+t.slice(1),kn:kn||(old?old.kn:'')},isKnown:!!old,lo:-1,hi:-1,one:-1};
+      out.push(map[id]);
+    }else if(kn) map[id].f.kn=kn;
+    map[id][kind]=i;
+  });
+  return out;
+}
 function buildState(rows){
   if(!rows.length) return {sample:false,days:[]};
   const head=rows[0].map(h=>h.trim().toLowerCase());
   const find=p=>head.findIndex(p);
   const dI=find(h=>h==='date'),nI=find(h=>h==='note');
   if(dI<0) throw new Error('The sheet needs a column named date');
-  const cols=FLOWERS.map(f=>({f,lo:find(h=>h.includes(f.id)&&h.includes('low')),hi:find(h=>h.includes(f.id)&&h.includes('high')),one:find(h=>h===f.id)}));
+  const cols=flowersFromHeadings(rows[0]);
+  if(cols.length) FLOWERS=cols.map(c=>c.f);
   const byDate={};
   rows.slice(1).forEach(r=>{
     const date=normDate(r[dI]); if(!date) return;
